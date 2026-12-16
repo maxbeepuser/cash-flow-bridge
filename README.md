@@ -2,7 +2,7 @@
 
 Amazon earned $18.42 billion more in FY2025, yet generated $25.18 billion less free cash flow on a gross capital spending basis. What absorbed the difference?
 
-[Download the interactive report](https://github.com/maxbeepuser/cash-flow-bridge/raw/refs/heads/main/report/index.html) and open it in a browser. Pick a company and fiscal year, or select a row in the peer table. The report works offline except for links to individual SEC filings.
+[Download the interactive report](https://github.com/maxbeepuser/cash-flow-bridge/raw/refs/heads/main/report/index.html) and open it in a browser. Choose a company and fiscal year, or select a company name in the peer table. The report works offline except for links to individual SEC filings.
 
 ![Amazon FY2025 cash flow bridge and comparison with seven other companies](report/preview.png)
 
@@ -32,6 +32,12 @@ Two other comparisons show why the size and direction of a change both matter.
 * **Free cash flow** equals operating cash flow less gross cash spending on property and equipment. Amazon reports the spending under `PaymentsToAcquireProductiveAssets`. Asset sale proceeds, financing leases and company-specific adjustments can make this measure differ from an issuer's published FCF.
 * **FCF margin** divides free cash flow by revenue. **Cash conversion** divides operating cash flow by net income and is left blank for loss years.
 * The bridge adds changes in net income, stock-based compensation and other adjustments, then subtracts the change in capex. Other adjustments are the residual between operating cash flow and net income plus stock compensation. The residual includes working capital, depreciation, deferred taxes and other items. The bridge reconciles accounting amounts without assigning a business cause to that residual.
+
+## How the offline report works
+
+SQLite calculates the year-over-year changes. [dashboard.py](dashboard.py) turns the results into 48 views, one for each company and comparison year. For each waterfall chart, Python starts with the previous year's free cash flow, adds the four changes in order and draws the bars at the corresponding balances.
+
+The output is a single HTML file with inline SVG charts. Ordinary links and CSS switch between the precomputed views. For example, opening the report with `#INTC-2025` selects Intel's 2025 figures. Browser back and forward work offline. The report needs no server, browser scripting or external libraries.
 
 ## Run locally
 
